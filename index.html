@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Palace VR - Ancient Techniques, Modern Tech</title>
+    <meta name="description" content="Build and navigate ancient memory palaces in virtual reality. Enhance your learning with spatial memory encoding.">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar text-center py-2">
+        <span class="text-uppercase letter-spacing-2">Remember everything in breathtaking virtual palaces</span>
+    </div>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="favicon.png" alt="Memory Palace VR Logo" width="40" height="40" class="me-2 rounded-circle border border-white">
+                <span class="font-cinzel fw-bold">Memory Palace VR</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#preview">Preview</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-gold ms-lg-3 px-4" href="#">Start Building</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section d-flex align-items-center position-relative overflow-hidden">
+        <div class="video-background-overlay"></div>
+        <div class="container position-relative z-index-1 text-center text-white">
+            <h1 class="display-2 font-cinzel fw-bold mb-4 animate-up">Ancient Memory Techniques,<br>Modern Technology</h1>
+            <p class="lead mb-5 animate-up delay-1">Unlock your mind's potential with spatial memory encoding in immersive VR.</p>
+            <div class="d-flex justify-content-center gap-3 animate-up delay-2">
+                <button class="btn btn-primary btn-lg px-5 rounded-pill shadow-lg">Enter the Palace</button>
+                <button class="btn btn-outline-light btn-lg px-5 rounded-pill" id="watch-demo-btn">Watch Demo</button>
+            </div>
+        </div>
+        <!-- VR Palace Preview Background (Canvas) -->
+        <canvas id="vr-hero-canvas"></canvas>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-marble">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="font-cinzel text-primary mb-3">The Art of Memory</h2>
+                <p class="text-muted">Reimagined for the Digital Age</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card p-4 h-100 shadow-sm rounded-4 bg-white text-center transition-hover">
+                        <div class="icon-wrapper mb-4 text-gold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-box-seam" viewBox="0 0 16 16">
+                                <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2l-2.218-.887zm3.564 1.426L5.596 5 8 5.961 14.154 3.5l-2.404-.961zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-1.114 0L.629 13.09a1 1 1 0 0 1-.629-.928V3.5a.5.5 0 0 1 .314-.464L7.443.184z"/>
+                            </svg>
+                        </div>
+                        <h3 class="h4 mb-3 font-cinzel">Spatial Encoding</h3>
+                        <p class="text-muted">Place memories in 3D space. Walk through your knowledge as if it were a physical place.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card p-4 h-100 shadow-sm rounded-4 bg-white text-center transition-hover">
+                        <div class="icon-wrapper mb-4 text-purple">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-layers" viewBox="0 0 16 16">
+                                <path d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882l-7.5-4zm3.515 7.008L14.438 10 8 13.433 1.562 10 4.25 8.567l3.515 1.874a.5.5 0 0 0 .47 0l3.515-1.874zM8 9.433 1.562 6 8 2.567 14.438 6 8 9.433z"/>
+                            </svg>
+                        </div>
+                        <h3 class="h4 mb-3 font-cinzel">Progressive Complexity</h3>
+                        <p class="text-muted">Start with a simple room and expand to sprawling citadels as your memory capacity grows.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card p-4 h-100 shadow-sm rounded-4 bg-white text-center transition-hover">
+                        <div class="icon-wrapper mb-4 text-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-magic" viewBox="0 0 16 16">
+                                <path d="M9.5 2.672a.5.5 0 1 0 1 0V.843a.5.5 0 0 0-1 0v1.829Zm4.5.035A.5.5 0 0 0 13.293 2L12 3.293a.5.5 0 1 0 .707.707L14 2.707ZM7.293 4A.5.5 0 1 0 8 3.293L6.707 2A.5.5 0 0 0 6 2.707L7.293 4Zm-.621 2.5a.5.5 0 1 0 0-1H4.843a.5.5 0 1 0 0 1h1.829Zm8.485 0a.5.5 0 1 0 0-1h-1.829a.5.5 0 0 0 0 1h1.829ZM13.293 10A.5.5 0 1 0 14 9.293L12.707 8a.5.5 0 1 0-.707.707L13.293 10ZM9.5 11.157a.5.5 0 0 0 1 0V9.328a.5.5 0 0 0-1 0v1.829Zm-1.667-1.052a.5.5 0 0 0-.707 0L5.833 11.402a.5.5 0 0 0 .707.707l1.293-1.293a.5.5 0 0 0 0-.707Z"/>
+                                <path d="m11.293 1.293-6 6a.5.5 0 0 0 0 .707l6 6a.5.5 0 0 0 .707 0l6-6a.5.5 0 0 0 0-.707l-6-6a.5.5 0 0 0-.707 0Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="h4 mb-3 font-cinzel">Multi-Sensory Tools</h3>
+                        <p class="text-muted">Associate information with sounds, textures, and colors for stronger neural pathways.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracker Section -->
+    <section id="tracker" class="py-5 bg-white position-relative">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="font-cinzel text-primary mb-4">Track Your Mental Expansion</h2>
+                    <p class="lead text-muted mb-4">Visualize your growing knowledge base. See your palaces expand in real-time.</p>
+                    
+                    <div class="progress-card p-4 rounded-4 bg-marble shadow-sm mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold">Palaces Constructed</span>
+                            <span class="text-primary fw-bold" id="palace-count">0</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-primary" id="palace-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-card p-4 rounded-4 bg-marble shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold">Memory Items Encoded</span>
+                            <span class="text-purple fw-bold" id="item-count">0</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-purple" id="item-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-outline-primary mt-4" id="simulate-progress-btn">Simulate Learning Session</button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="tracker-visualizer rounded-4 overflow-hidden shadow-lg position-relative" style="height: 400px; background: #eee;">
+                        <!-- JS will render a simple graph or visual here -->
+                        <canvas id="tracker-canvas" class="w-100 h-100"></canvas>
+                        <div class="position-absolute top-50 start-50 translate-middle text-center pointer-events-none">
+                            <div class="h1 font-cinzel text-primary mb-0" id="total-mastery">0%</div>
+                            <div class="small text-uppercase letter-spacing-2">Mastery</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Bar -->
+    <footer class="bg-dark text-white py-4 border-top border-secondary">
+        <div class="container text-center">
+            <div class="mb-3">
+                <img src="favicon.png" alt="Logo" width="30" height="30" class="opacity-50">
+            </div>
+            <p class="mb-0 text-white-50">
+                &copy; 2025 Memory Palace VR. Developed by
+                <a href="https://rivertheme.com/" class="footer-link" target="_blank" rel="noopener noreferrer">RiverTheme</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
